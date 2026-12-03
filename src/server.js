@@ -81,8 +81,9 @@ async function inicializarBanco() {
             id int auto_increment primary key,
             img longblob not null,
             tipoMime varchar(100) not null
-        )`, admindb()
+        )`
     )
+    await admindb();
 }
  
 app.post("/api/sairAdm", (req, res) => {
