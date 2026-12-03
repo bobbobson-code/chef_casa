@@ -81,7 +81,7 @@ async function inicializarBanco() {
             id int auto_increment primary key,
             img longblob not null,
             tipoMime varchar(100) not null
-        )`, admin()
+        )`, admindb()
     )
 }
  
@@ -176,7 +176,7 @@ app.get("/api/ADM", requerAdmin, async (req, res) => {
     }
 });
 
- async function admin() {
+ async function admindb() {
     const usuario = 'daniel123'
     const senha = 'daniel123'
     const senhaHash = await bcrypt.hash(senha, 10)
