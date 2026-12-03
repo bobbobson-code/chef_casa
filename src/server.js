@@ -25,11 +25,18 @@ const upload = multer({
     storage: multer.memoryStorage()
 })
 
+const ssl = process.env.DB_SSL_CA ? { ca: process.env.DB_SSL_CA.replace(/\\n/g, "\n"), rejectUnauthorized: true } : { rejectUnauthorized: true };
+
 const pool = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     port: Number(process.env.DB_PORT),
-    database: process.env.DB_NAME
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    ssl: ssl,
+    waitForConnections: true,
+    connectionLimit: 5,
+    queueLimit: 0
 });
 
 
@@ -174,10 +181,6 @@ app.post('/api/admin/adicionarImg/', requerAdmin, upload.single('img'), async(re
     }
 })
 
-app.listen(3000,()=> {
-    console.log('servidor rodando')
-})
-
 /*----------------------buscar ID imagem------------------------- */
 
 app.get('/api/buscarImagem/', async(req, res)=>{
@@ -216,4 +219,9 @@ app.get('/api/imagem/:id', async (req, res) =>{
             erro: 'Erro ao buscar imagem.'
         });
     }
+})
+
+.then(() => app.listen(process.env.PORT, "0.0.0.0", () => console.log("Servidor rodando na porta 3000")))
+.catch((erro) => { console.log(erro)
+    process.exit(1)
 })
