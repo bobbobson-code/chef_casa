@@ -73,14 +73,16 @@ async function inicializarBanco() {
             id int auto_increment primary key,
             usuario varchar(100) not null,
             senhaHash varchar(100) not null
-        )
+        )`
+    )
 
-        CREATE TABLE IF NOT EXISTS galeria(
+    await consultar(`
+            CREATE TABLE IF NOT EXISTS galeria(
             id int auto_increment primary key,
             img longblob not null,
             tipoMime varchar(100) not null
-        )
-        `)
+        )`
+    )
 }
  
 app.post("/api/sairAdm", (req, res) => {
