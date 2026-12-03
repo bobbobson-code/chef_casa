@@ -66,6 +66,22 @@ function admin (res, usuario) {
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
     throw new Error("Ausência do JWT segredo")
 }
+
+async function inicializarBanco() {
+    await consultar(`
+        CREATE TABLE IF NOT EXISTS ADM(
+            id int auto_increment primary key,
+            usuario varchar(100) not null,
+            senhaHash varchar(100) not null
+        )
+
+        CREATE TABLE IF NOT EXISTS galeria(
+            id int auto_increment primary key,
+            img longblob not null,
+            tipoMime varchar(100) not null
+        )
+        `)
+}
  
 app.post("/api/sairAdm", (req, res) => {
     res.clearCookie("")
@@ -221,6 +237,12 @@ app.get('/api/imagem/:id', async (req, res) =>{
     }
 })
 
-app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Servidor rodando na porta ${PORT}`);
-});
+inicializarBanco()
+.then(() => {
+        app.listen(PORT, "0.0.0.0", () => {
+            console.log(`Servidor rodando na porta ${PORT}`);
+        });
+    })
+    .catch((erro) => {
+        console.error("Erro ao inicializar banco:", erro);
+    });
