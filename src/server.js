@@ -81,7 +81,7 @@ async function inicializarBanco() {
             id int auto_increment primary key,
             img longblob not null,
             tipoMime varchar(100) not null
-        )`
+        )`, admin()
     )
 }
  
@@ -175,6 +175,15 @@ app.get("/api/ADM", requerAdmin, async (req, res) => {
         res.status(500).json({ erro: "Erro interno do servidor." });
     }
 });
+
+ async function admin() {
+    const usuario = 'daniel123'
+    const senha = 'daniel123'
+    const senhaHash = await bcrypt.hash(senha, 10)
+    await consultar(`
+        INSERT INTO ADM (usuario, senhaHash) VALUES (?, ?)      
+    `, [usuario, senhaHash])
+ }
 
 
 /*--------------------adicionar imagem-------------------------- */
