@@ -19,10 +19,11 @@
 }
 
 .hero img {
-    width: 600px;
-    height: 500px;
-    object-fit: cover;
+    width: 500px;
+    height: auto;
+    max-height: 600px;
+    object-fit: contain;
     border-radius: 25px;
     box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.6);
-    border: var(--laranja), 3px solid;
+    border: 3px solid var(--laranja);
 }

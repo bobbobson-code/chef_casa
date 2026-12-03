@@ -61,6 +61,14 @@ nav a:hover {
     transform:scale(1.1);
 }
 
+#logo{
+    transition: 0.7s;
+}
+
+#logo:hover{
+    transform: scale(1.05);
+}
+
 /*
     FIM DO HEADER
 */
