@@ -44,7 +44,7 @@ const opcoesCookies = {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
-    maxAge: TEMPO_COOKIE
+    maxAge: TEMPO_COOKIE * 60 * 1000
 }
  
 function admin (res, usuario) {
@@ -163,8 +163,8 @@ app.post('/api/admin/adicionarImg/', requerAdmin, upload.single('img'), async(re
         };
         await consultar(`
             INSERT INTO galeria (img, tipoMime)
-            VALUES (?, ?),   
-        `  [img.buffer, img.mimetype])
+            VALUES (?, ?)
+            `, [img.buffer, img.mimetype])
         res.status(201).json({mensagem: 'publicação de imagem realizada com sucesso'})
     }
     catch(erro){
@@ -176,4 +176,44 @@ app.post('/api/admin/adicionarImg/', requerAdmin, upload.single('img'), async(re
 
 app.listen(3000,()=> {
     console.log('servidor rodando')
+})
+
+/*----------------------buscar ID imagem------------------------- */
+
+app.get('/api/buscarImagem/', async(req, res)=>{
+    try{
+        const resultado = await consultar(`
+        SELECT id FROM galeria
+    `)
+    console.log(resultado)
+    res.json(resultado)
+    }
+    catch(erro){
+        res.status(500).json({ erro: 'Erro ao consultar o banco' });
+    }
+})
+
+/*-----------------buscar a imagem */
+
+app.get('/api/imagem/:id', async (req, res) =>{
+    try {
+        const id = req.params.id;
+        const resultado = await consultar(
+            'SELECT img, tipoMime FROM galeria WHERE id = ?',
+            [id]
+        );
+        if (resultado.length === 0 || !resultado[0].img) {
+            return res.status(404).json({
+                erro: 'Imagem não encontrada.'
+            });
+        }
+        res.set('Content-Type', resultado[0].tipoMime);
+        res.send(resultado[0].img);
+    }
+    catch(erro){
+        console.error(erro);
+        res.status(500).json({
+            erro: 'Erro ao buscar imagem.'
+        });
+    }
 })

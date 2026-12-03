@@ -1,25 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="css/global.css">
+    <title>Página de Administrador</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-<body>
+<body class="body_admin">
     <header>
-        <h1>Olá administrador, veja as consultas disponíveis abaixo.</h1>
-        <p>Mais opções serão adicionadas</p>
-        <button id="logoutButtonSairAdmin">Sair do painel</button>
+        <img src="css/fotos/ChefEmCasaLogo.png" class="logotipo_upi_admin_header" alt="Logotipo Chef em Casa">
+        <h1 class="titulo_admin_header">Página de<br>Administrador</h1>
+        <div class="admin_header">
+        </div>
     </header>
-
-    <main>
-        <section class="adicionar-IMG-galeria">
-            <form id="adicionarImg">
-                <input type="file" id="img" name="img" accept ="image/*"required>
-            </form>
+    <div class="layout_admin">
+        <section class="menu_admin">
+     <button data-href="admin_galeria.html" class="item_menu_admin_ativo" id="item_menu_admin_ativo">
+                <i class="fa-solid fa-images"></i>
+                <p>Galeria de Imagens</p>
+            </button>
         </section>
-    </main>
-    <script src="js/admin.js" defer></script>
+        <main class="conteudo_admin">
+            <div class="boas_vindas_admin">
+            <h2>Bem-vindo ao painel administrativo!</h2>
+            <p>Gerencie as imagens do site Chef em Casa através do menu lateral.</p>
+            </div>
+        <div class="mensagem_admin">
+            <p> Chef em Casa — Organização e praticidade para o gerenciamento do site.</p>
+        </div>
+        </main>
+    </div>
+
+    <section class="adicionar-IMG-galeria">
+        <form id="adicionarImg">
+            <input type="file" id="img" name="img" accept ="image/*"required>
+            <button type="submit" id="enviar">Enviar</button>
+        </form>
+    </section>
+
+<button id="logoutButtonSairAdmin">Sair</button>
+
+    <script src="js/admin.js"></script>
 </body>
 </html>
+ 

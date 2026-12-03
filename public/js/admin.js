@@ -8,16 +8,12 @@ async function loadADM() {
 loadADM();
 
 const buttonSair = document.getElementById("logoutButtonSairAdmin");
- uttonSair.addEventListener("click", async () => {
+buttonSair.addEventListener("click", async () => {
     await fetch("/api/sairAdm", {
         method: "POST"
     });
     location.href = "index.html"
 })
-b
-
-/*----------------------------------------login---------------------- */
-
 
 
 /*--------------------------------------adicionar imagem-------------------- */
@@ -28,7 +24,7 @@ adicionarImagem.addEventListener('submit', async(e)=>{
 
     const img = document.getElementById('img').files[0];
     const dados = new FormData();
-    dados.append('arquivoImg', img);
+    dados.append('img', img);
     try{
         const resp = await fetch('/api/admin/adicionarImg/', {
             method: 'POST',
