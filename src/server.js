@@ -221,7 +221,6 @@ app.get('/api/imagem/:id', async (req, res) =>{
     }
 })
 
-.then(() => app.listen(process.env.PORT, "0.0.0.0", () => console.log("Servidor rodando na porta 3000")))
-.catch((erro) => { console.log(erro)
-    process.exit(1)
-})
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Servidor rodando na porta ${PORT}`);
+});
