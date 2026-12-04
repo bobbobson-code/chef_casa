@@ -25,3 +25,19 @@ form.addEventListener("submit", async (e) => {
         alert(erro.message)
     }
 })
+
+const olho = document.getElementById("olho");
+if (olho) {
+    olho.addEventListener("click", mostrarSenha);
+}
+function mostrarSenha() {
+    let senha = document.getElementById("senha");
+    let olho = document.getElementById("olho");
+    if (senha.type === "password") {
+        senha.type = "text";
+        olho.innerHTML = '<p>👀</p>';
+    } else {
+        senha.type = "password";
+        olho.innerHTML = '<p>🫣</p>';
+    }
+}

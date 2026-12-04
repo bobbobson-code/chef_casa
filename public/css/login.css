@@ -88,5 +88,140 @@
     border-radius: 13px;
     box-shadow: 0 10px 30px rgba(5, 5, 5, 0.5);
     border: 2px solid rgb(250, 121, 46);
-    width: 28%;
+    width: 90%;
+    max-width: 450px;
+}
+
+/* ================================
+   RESPONSIVIDADE LOGIN ADMIN
+================================ */
+
+/* Ajuste geral */
+.area_login {
+    width: 100%;
+    min-height: 100vh;
+    margin-top: 0;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+.area_login img {
+    max-width: 350px;
+    width: 100%;
+    height: auto;
+}
+
+.card_login {
+    width: 90%;
+    max-width: 450px;
+    box-sizing: border-box;
+}
+
+.inputs_login {
+    width: 100%;
+}
+
+.inputs_login input {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.senha-container {
+    width: 100%;
+}
+
+.botao_login {
+    width: 100%;
+    min-height: 45px;
+    height: auto;
+    padding: 10px;
+}
+
+
+/* Tablets */
+@media (max-width: 900px) {
+
+    .area_login img {
+        max-width: 300px;
+    }
+
+    .card_login {
+        max-width: 430px;
+        padding: 25px;
+    }
+
+    #titulo_card_login {
+        font-size: 27px;
+    }
+}
+
+
+/* Celulares */
+@media (max-width: 600px) {
+
+    .area_login {
+        padding: 25px 15px;
+        justify-content: center;
+    }
+
+    .area_login img {
+        max-width: 240px;
+        margin-bottom: 10px;
+    }
+
+    .card_login {
+        width: 100%;
+        max-width: 400px;
+        padding: 25px 20px;
+        border-radius: 12px;
+    }
+
+    #titulo_card_login {
+        font-size: 23px;
+    }
+
+    .card_login p {
+        font-size: 14px;
+    }
+
+    .inputs_login input {
+        height: 45px;
+    }
+
+    .botao_login {
+        font-size: 15px;
+        min-height: 45px;
+    }
+
+    #olho {
+        font-size: 20px;
+    }
+}
+
+
+/* Celulares pequenos */
+@media (max-width: 380px) {
+
+    .area_login {
+        padding: 20px 12px;
+    }
+
+    .area_login img {
+        max-width: 200px;
+    }
+
+    .card_login {
+        padding: 20px 15px;
+    }
+
+    #titulo_card_login {
+        font-size: 20px;
+    }
+
+    .botao_login {
+        font-size: 14px;
+    }
 }

@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Página de Administrador</title>
-    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
 </head>
 <body class="body_admin">
     <header>
-        <img src="css/fotos/ChefEmCasaLogo.png" class="logotipo_upi_admin_header" alt="Logotipo Chef em Casa">
-        <h1 class="titulo_admin_header">Página de<br>Administrador</h1>
-        <div class="admin_header">
-        </div>
+        <img src="ChefEmCasaLogo.png" class="logotipo_upi_admin_header" alt="Logotipo Chef em Casa">
+        <h1 class="titulo_admin_header">Página Administrativa</h1>
+        <button id="logoutButtonSairAdmin">Sair</button>
     </header>
     <div class="layout_admin">
         <section class="menu_admin">
@@ -24,24 +24,20 @@
         <main class="conteudo_admin">
             <div class="boas_vindas_admin">
             <h2>Bem-vindo ao painel administrativo!</h2>
-            <p>Gerencie as imagens do site Chef em Casa através do menu lateral.</p>
+            <p>Gerencie as imagens do site Chef em Casa através do painel administrativo.</p>
             </div>
+            <section class="adicionar-IMG-galeria">
+                <form id="adicionarImg">
+                    <input type="file" id="img" name="img" accept ="image/*"required>
+                    <button type="submit" id="enviar">Enviar</button>
+                </form>
+            </section>
         <div class="mensagem_admin">
             <p> Chef em Casa — Organização e praticidade para o gerenciamento do site.</p>
         </div>
         </main>
     </div>
-
-    <section class="adicionar-IMG-galeria">
-        <form id="adicionarImg">
-            <input type="file" id="img" name="img" accept ="image/*"required>
-            <button type="submit" id="enviar">Enviar</button>
-        </form>
-    </section>
-
-<button id="logoutButtonSairAdmin">Sair</button>
-
-    <script src="js/admin.js"></script>
+    <script src="/public/js/admin.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 </body>
 </html>
- 
