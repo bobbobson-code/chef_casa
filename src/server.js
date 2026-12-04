@@ -249,6 +249,63 @@ app.get('/api/imagem/:id', async (req, res) =>{
     }
 })
 
+/*-----------------------exluir immagem banco------------------------- */
+
+app.get('/api/buscarImagem/adm/', async(req, res)=>{
+    try{
+        const resultado = await consultar(`
+        SELECT id FROM galeria
+    `)
+    console.log(resultado)
+    res.json(resultado)
+    }
+    catch(erro){
+        res.status(500).json({ erro: 'Erro ao consultar o banco' });
+    }
+})
+
+
+app.get('/api/imagem/adm/:id', async (req, res) =>{
+    try {
+        const id = req.params.id;
+        const resultado = await consultar(
+            'SELECT img, tipoMime FROM galeria WHERE id = ?',
+            [id]
+        );
+        if (resultado.length === 0 || !resultado[0].img) {
+            return res.status(404).json({
+                erro: 'Imagem não encontrada.'
+            });
+        }
+        res.set('Content-Type', resultado[0].tipoMime);
+        res.send(resultado[0].img);
+    }
+    catch(erro){
+        console.error(erro);
+        res.status(500).json({
+            erro: 'Erro ao buscar imagem.'
+        });
+    }
+})
+
+app.post('/api/excluir/imagem',requerAdmin,  async (req,res) =>{
+    try{
+        const id = req.body.id;
+        await consultar(`
+            DELETE FROM galeria WHERE id = ?
+        `, [id])
+        res.status(201).json({
+            mensagem: 'imagem excluída do banco de dados'
+        })
+    }
+    catch(erro){
+        res.status(500).json({
+            erro: 'erro ao excluir imagem'
+        })
+    }
+})
+
+
 inicializarBanco()
 .then(() => {
         app.listen(PORT, "0.0.0.0", () => {

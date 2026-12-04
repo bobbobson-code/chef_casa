@@ -40,3 +40,50 @@ adicionarImagem.addEventListener('submit', async(e)=>{
         alert('erro ao acessar a rota, catch')
     }
 })
+
+
+/*----------------------------------excluir imagem-----------------------*/
+
+const divGaleria = document.getElementById('divGaleriaAdm');
+divGaleria.innerHTML ='';
+async function buscarImg(){
+    try{
+        const resp = await fetch('/api/buscarImagem/adm/');
+        const dados = await resp.json();
+        if (!resp.ok) {
+            throw new Error(dados.erro);
+        }
+        for(let i=0; i<dados.length; i++){
+            let srcImagem;
+            srcImagem = `/api/imagem/adm/${dados[i].id}`;
+            divGaleria.innerHTML += `
+                <div class="imagem">
+                    <img src="${srcImagem} " alt="imagem">
+                    <button onclick='exluirImagem(${dados[i].id})'
+                </div>
+            `
+        }
+    }
+    catch(erro){
+        console.log(erro);
+        alert('erro, caiu no catch')
+    }
+}
+buscarImg();
+
+async function excluirImagem(id){
+    try{
+        const resp = await fetch('/api/excluir/imagem', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify(id)
+        })
+        const dados = await resp.json();
+        console.log(dados.mensagem);
+        alert('imagem excluída com sucesso')
+    }
+    catch(erro){
+        console.log(erro);
+        alert('caiu no catch')
+    }
+}
