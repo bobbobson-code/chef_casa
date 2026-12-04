@@ -433,3 +433,110 @@ header img {
         font-size: 22px;
     }
 }
+
+
+/* =========================================
+   GALERIA ADMINISTRATIVA
+========================================= */
+
+#divGaleriaAdm {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin: 35px 0;
+}
+
+/* CARDS DAS IMAGENS */
+
+.imagem {
+    background-color: white;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.imagem:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+}
+
+/* FOTOGRAFIAS */
+
+.imagem img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.imagem:hover img {
+    transform: scale(1.04);
+}
+
+/* BOTÃO EXCLUIR */
+
+.imagem button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: calc(100% - 24px);
+    margin: 12px;
+    padding: 12px;
+
+    background-color: #e53935;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.imagem button:hover {
+    background-color: #b71c1c;
+    transform: translateY(-2px);
+}
+
+.imagem button:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================================
+   RESPONSIVIDADE DA GALERIA
+========================================= */
+
+@media (max-width: 900px) {
+
+    #divGaleriaAdm {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .imagem img {
+        height: 230px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    #divGaleriaAdm {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin: 25px 0;
+    }
+
+    .imagem img {
+        height: 280px;
+    }
+}
