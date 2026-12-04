@@ -43,12 +43,3 @@ LINK DO GSAP:
  SQL: 
 
  sql aqui
-
- .ENV: 
-
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=''
-DB_PORT=3306
-DB_NAME=chef_casa
-JWT_SECRET=9d9d3b093ebc0012d97cfe3f0e700cbfd0f27d766806e5350e320f349a7530f5
