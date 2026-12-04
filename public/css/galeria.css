@@ -1,39 +1,118 @@
 .galeria_comida {
-    border-left: 6px solid rgb(255,94,0);
-    padding: 12px 30px;
-    margin-left: 25px;
-    margin-top: 5px;
+    border-left: 6px solid rgb(255, 94, 0);
+    padding: 15px 30px;
+    margin: 30px 25px 45px;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 94, 0, 0.08),
+        transparent
+    );
 }
 
-.galeria_comida h2{
+.galeria_comida h2 {
     font-size: 36px;
-    color: black;
+    color: #222;
     margin-bottom: 12px;
+    font-weight: 700;
 }
 
 .galeria_comida p {
-    font-size: 20px;
-    color: #444;
+    font-size: 19px;
+    color: #555;
+    line-height: 1.6;
+    max-width: 850px;
 }
 
-@media (max-width: 768px) {
-    
-.galeria_comida h2{
-    font-size: 24px;
-    color: black;
-    margin-bottom: 12px;
+.galeria-total {
+    width: 92%;
+    max-width: 1400px;
+    margin: 0 auto 60px;
 }
 
-.galeria_comida p {
-    font-size: 18px;
-    color: #444;
+#div-galeria {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
 }
 
-.galeria_comida {
-    border-left: 6px solid rgb(255,94,0);
-    padding: 10px 20px;
-    margin-left: 25px;
-    margin-top: 5px;
+
+.imagem {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 16px;
+    background-color: #eee;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10);
+    transition: box-shadow 0.35s ease, transform 0.35s ease;
 }
 
+.imagem img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.imagem:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.imagem:hover img {
+    transform: scale(1.08);
+}
+
+@media (max-width: 900px) {
+    #div-galeria {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .imagem {
+        height: 260px;
+    }
+
+    .galeria_comida h2 {
+        font-size: 30px;
+    }
+}
+@media (max-width: 600px) {
+    .galeria_comida {
+        margin: 20px 15px 30px;
+        padding: 12px 18px;
+    }
+
+    .galeria_comida h2 {
+        font-size: 25px;
+    }
+
+    .galeria_comida p {
+        font-size: 16px;
+    }
+
+    .galeria-total {
+        width: 92%;
+    }
+
+    #div-galeria {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .imagem {
+        height: 280px;
+        border-radius: 12px;
+    }
+}
+
+@media (hover: none) {
+    .imagem:hover {
+        transform: none;
+    }
+
+    .imagem:hover img {
+        transform: none;
+    }
 }
