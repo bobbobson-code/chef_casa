@@ -39,7 +39,3 @@ LINK DO GSAP:
 
 --- COISAS PARA BAIXAR:
  npm install express jsonwebtoken bcrypt cookie-parser helmet express-rate-limit mysql2 dotenv multer
-
- SQL: 
-
- sql aqui
