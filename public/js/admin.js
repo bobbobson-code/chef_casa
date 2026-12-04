@@ -59,7 +59,7 @@ async function buscarImg(){
             divGaleria.innerHTML += `
                 <div class="imagem">
                     <img src="${srcImagem} " alt="imagem">
-                    <button onclick='exluirImagem(${dados[i].id})'
+                    <button onclick="excluirImagem(${dados[i].id})">Excluir</button>
                 </div>
             `
         }
@@ -76,7 +76,7 @@ async function excluirImagem(id){
         const resp = await fetch('/api/excluir/imagem', {
             method: 'POST',
             headers: {'Content-Type':'application/json'},
-            body: JSON.stringify(id)
+            body: JSON.stringify({ id: id })
         })
         const dados = await resp.json();
         console.log(dados.mensagem);
