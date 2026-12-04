@@ -7,6 +7,7 @@ import rateLimit from "express-rate-limit"
 import mysql from "mysql2/promise";
 import "dotenv/config";
 import multer from 'multer';
+import fs from "node:fs";
 
 const app = express();
 const TEMPO_SESSAO = 15;
@@ -25,7 +26,12 @@ const upload = multer({
     storage: multer.memoryStorage()
 })
 
-const ssl = process.env.DB_SSL_CA ? { ca: process.env.DB_SSL_CA.replace(/\\n/g, "\n"), rejectUnauthorized: true } : { rejectUnauthorized: true };
+const ssl = {
+    ca: fs.readFileSync(
+        new URL("./certs/ca.pem", import.meta.url)
+    ),
+    rejectUnauthorized: true
+};
 
 const pool = mysql.createPool({
     host: process.env.DB_HOST,
@@ -163,7 +169,7 @@ async function buscarADMID(id) {
     return resultado[0];
 }
 
-app.use(express.static('public'));
+app.use("/admin-assets", express.static("paginasAdmin"));
  
 app.get("/api/ADM", requerAdmin, async (req, res) => {
     try {
