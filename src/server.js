@@ -9,7 +9,15 @@ import "dotenv/config";
 import multer from 'multer';
 import fs from "node:fs";
 
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 const app = express();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const raizProjeto = path.resolve(__dirname, "..");
+
 const TEMPO_SESSAO = 15;
 const PORT = process.env.PORT || 3000;
 
@@ -20,6 +28,11 @@ if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
 app.use(express.json());
 app.use(cookieParser());
 app.use(helmet());
+
+app.use(
+    "/admin-assets",
+    express.static(path.join(raizProjeto, "paginasAdmin"))
+);
 
  
 const upload = multer({
