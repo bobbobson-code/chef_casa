@@ -44,7 +44,17 @@ adicionarImagem.addEventListener('submit', async(e)=>{
 
 /*----------------------------------excluir imagem-----------------------*/
 
+
 const divGaleria = document.getElementById('divGaleriaAdm');
+divGaleria.addEventListener('click', (e) => {
+    const botao = e.target.closest('[data-excluir-id]');
+
+    if (!botao) return;
+
+    const id = Number(botao.dataset.excluirId);
+
+    excluirImagem(id);
+});
 divGaleria.innerHTML ='';
 async function buscarImg(){
     try{
@@ -59,7 +69,7 @@ async function buscarImg(){
             divGaleria.innerHTML += `
                 <div class="imagem">
                     <img src="${srcImagem} " alt="imagem">
-                    <button onclick="excluirImagem(${dados[i].id})">Excluir</button>
+                    <button type="button" data-excluir-id="${dados[i].id}">Excluir</button>
                 </div>
             `
         }
@@ -81,6 +91,7 @@ async function excluirImagem(id){
         const dados = await resp.json();
         console.log(dados.mensagem);
         alert('imagem excluída com sucesso')
+        await buscarImg();
     }
     catch(erro){
         console.log(erro);
