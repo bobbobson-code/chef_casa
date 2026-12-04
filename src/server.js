@@ -2,7 +2,6 @@ import express from "express";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import cookieParser from "cookie-parser"
-import helmet from "helmet";
 import rateLimit from "express-rate-limit"
 import mysql from "mysql2/promise";
 import "dotenv/config";
@@ -19,7 +18,6 @@ if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
 
 app.use(express.json());
 app.use(cookieParser());
-app.use(helmet());
 
  
 const upload = multer({
