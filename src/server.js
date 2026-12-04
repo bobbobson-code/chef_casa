@@ -90,7 +90,7 @@ async function inicializarBanco() {
     await consultar(`
         CREATE TABLE IF NOT EXISTS ADM(
             id int auto_increment primary key,
-            usuario varchar(100) not null,
+            usuario varchar(100) not null UNIQUE,
             senhaHash varchar(100) not null
         )`
     )
@@ -106,10 +106,15 @@ async function inicializarBanco() {
 }
  
 app.post("/api/sairAdm", (req, res) => {
-    res.clearCookie("")
-    res.json ({message: "Você saiu do painel do administrador"})
-})
- 
+    res.clearCookie("acess_tokenADM", {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production"
+    });
+    res.json({
+        mensagem: "Você saiu do painel do administrador"
+    });
+});
 app.post("/api/admCozinheiro", async (req, res) => {
     try {
         const {usuario, senha} = req.body;
@@ -200,9 +205,13 @@ app.get("/api/ADM", requerAdmin, async (req, res) => {
     const usuario = 'daniel123'
     const senha = 'daniel123'
     const senhaHash = await bcrypt.hash(senha, 10)
-    await consultar(`
-        INSERT INTO ADM (usuario, senhaHash) VALUES (?, ?)      
-    `, [usuario, senhaHash])
+await consultar(`
+    INSERT INTO ADM (usuario, senhaHash)
+    SELECT ?, ?
+    WHERE NOT EXISTS (
+        SELECT 1 FROM ADM WHERE usuario = ?
+    )
+`, [usuario, senhaHash, usuario]);
  }
 
 
